@@ -1,0 +1,8 @@
+{
+  "name": "GESL4 EFL Exam Generator & Test Tool",
+  "description": "An English exam builder and interactive testing system for Connectivity 1b & Four Corners 1b (GESL4 Level), featuring student worksheets, teacher answer keys, audio listening, auto-grading, and Gemini AI generation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

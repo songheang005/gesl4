@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Kantumruuy+Pro:wght@400;600;700&display=swap');
+
+.font-khmer {
+  font-family: 'Kantumruuy Pro', sans-serif;
+}
+
+@media print {
+  body {
+    background-color: white !important;
+    color: black !important;
+  }
+  .print\:hidden {
+    display: none !important;
+  }
+}
+
