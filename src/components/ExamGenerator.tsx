@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Exam, ExamType, Textbook, Question } from '../types';
 import { PRESET_MIDTERM_EXAM, PRESET_FINAL_EXAM } from '../data/curriculumData';
+import { generateExamWithGemini } from '../lib/geminiHelper';
 import { Sparkles, RefreshCw, BookOpen, Clock, FileText, CheckCircle, Plus, Trash2, Edit3, AlertCircle } from 'lucide-react';
 
 interface ExamGeneratorProps {
@@ -48,36 +49,24 @@ export const ExamGenerator: React.FC<ExamGeneratorProps> = ({
     }
   };
 
-  // Generate via Gemini AI Backend Endpoint
+  // Generate via Gemini AI Backend/Client Helper
   const handleGenerateWithAi = async () => {
     setIsGeneratingAi(true);
     setAiError(null);
 
     try {
-      const res = await fetch('/api/exam/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          examType,
-          textbook,
-          customFocusPrompt: aiCustomPrompt,
-          totalPoints: currentExam.config.totalPoints || 40
-        })
+      const generatedData = await generateExamWithGemini({
+        examType,
+        textbook,
+        customFocusPrompt: aiCustomPrompt,
+        totalPoints: currentExam.config.totalPoints || 100
       });
-
-      const data = await res.json();
-
-      if (!res.ok || !data.success) {
-        throw new Error(data.message || 'Failed to generate exam using Gemini AI.');
-      }
-
-      const generatedData = data.examData;
 
       // Calculate total points
       const questionsWithPoints: Question[] = (generatedData.questions || []).map((q: any, idx: number) => ({
         ...q,
         id: `ai-q-${idx + 1}`,
-        points: q.points || (q.category === 'writing' ? 10 : 2)
+        points: q.points || (q.category === 'writing' ? 15 : 1)
       }));
 
       const totalCalculatedPoints = questionsWithPoints.reduce((acc, q) => acc + (q.points || 0), 0);
@@ -85,8 +74,8 @@ export const ExamGenerator: React.FC<ExamGeneratorProps> = ({
       const newExam: Exam = {
         id: `ai-exam-${Date.now()}`,
         config: {
-          title: generatedData.title || `GESL4 ${examType.toUpperCase()} EXAMINATION`,
-          subtitle: generatedData.subtitle || `English Test (${textbook})`,
+          title: generatedData.title || `PAÑÑĀSĀSTRA UNIVERSITY OF CAMBODIA - IFL`,
+          subtitle: generatedData.subtitle || `GESL 4 ${examType.toUpperCase()} EXAMINATION`,
           schoolName,
           examType,
           textbook,

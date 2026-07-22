@@ -1,0 +1,17 @@
+{
+  "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/api/exam/generate",
+      "destination": "/api/exam/generate"
+    },
+    {
+      "source": "/api/exam/grade-writing",
+      "destination": "/api/exam/grade-writing"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

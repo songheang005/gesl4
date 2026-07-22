@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { StudentSubmission, Exam } from '../types';
+import { gradeWritingWithGemini } from '../lib/geminiHelper';
 import { GraduationCap, CheckCircle2, User, Clock, Award, MessageSquare, Save, Download, FileText, Sparkles, Bot, Loader2, AlertCircle, ThumbsUp, Target } from 'lucide-react';
 
 interface TeacherGradingPanelProps {
@@ -66,20 +67,11 @@ export const TeacherGradingPanel: React.FC<TeacherGradingPanelProps> = ({
     setAiError(null);
 
     try {
-      const res = await fetch('/api/exam/grade-writing', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          prompt: writingQuestion.prompt,
-          studentWriting: studentWritingText,
-          maxPoints: writingQuestion.points || selectedSubmission.maxManualScore || 15
-        })
+      const data = await gradeWritingWithGemini({
+        prompt: writingQuestion.prompt,
+        studentWriting: studentWritingText,
+        maxPoints: writingQuestion.points || selectedSubmission.maxManualScore || 15
       });
-
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        throw new Error(data.message || 'AI writing evaluation failed');
-      }
 
       setAiEvaluation({
         score: data.score,
