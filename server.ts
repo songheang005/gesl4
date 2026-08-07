@@ -44,49 +44,48 @@ async function startServer() {
 
       const prompt = `You are an expert EFL Exam Developer and Curriculum Specialist creating an official Paññāsāstra University of Cambodia (PUC-IFL) GESL 4 Exam.
 
+EXCLUSION MANDATE: DO NOT include Section I Listening or Section V Writing. Generate ONLY Section I Vocabulary, Section II Grammar, and Section III Reading Comprehension.
+
 ${isFinal ? `OFFICIAL FINAL EXAM SYLLABUS SCOPE:
 - Connectivity Book 1B (Units 8.3-10: Student's book, Grammar Expander, Writing Handbook, Soft Skills Booster)
 - Four Corners Book 2B (Units 10-12: Core English)
 
-OFFICIAL FINAL EXAM SECTIONS & SCORING:
-1) SECTION I: LISTENING (10 marks - 10 items x 1 mark)
-2) SECTION II: VOCABULARY AND CONVERSATION:
-   - A. Fill in the Blanks / Conversation (10 marks - choose from box: blonde, indoor, terrific, conservative, promotion, carry on, favorite, serve, vegetarian, possible, pass, big, or conversation options)
-   - B. Matching: Jobs & Restaurant (5 marks - salary, dessert, beverage, soup, chef, colleague)
-   - C. Understanding from Context (5 marks - habits (often/hardly ever), tempting (hard/easy), conservative (traditional/trendy))
-   - D. "to" and "for" (5 marks - It is important (to/for) be polite)
-3) SECTION III: GRAMMAR:
-   - A. Be Going To / So, too, neither, either (10 marks - My dad is going to clean / Carol works at ABC, and so does Tracy)
-   - B. Past & Present Obligation & Present Perfect (10 marks - Does he have to wear uniform / Have you ever tried squid sushi?)
-   - C. Would like + infinitive & Articles a/an/the (10 marks - Would you like to have a pizza? / Could you pass me the water)
-   - D. Could, Should, Have to & Infinitives of Purpose (10 marks - Today is your mother's birthday. You should congratulate her / I come to PUC to study English)
-4) SECTION IV: READING COMPREHENSION (10 marks - Read email/text and answer T (True), F (False), or NI (No Information))
-5) SECTION V: WRITING (10 marks - Write a 60-word paragraph choosing ONE topic: 1. Advantages of emails? 2. A job you like to have? 3. Why people eat junk food?)` : `OFFICIAL MIDTERM EXAM SYLLABUS SCOPE:
+OFFICIAL FINAL EXAM SECTIONS & SCORING (75 Marks Total):
+1) SECTION I: VOCABULARY AND CONVERSATION (25 marks total):
+   - A. Fill in the Blanks / Conversation (10 marks)
+   - B. Matching: Jobs & Restaurant (5 marks)
+   - C. Understanding from Context (5 marks)
+   - D. "to" and "for" (5 marks)
+2) SECTION II: GRAMMAR (40 marks total):
+   - A. Be Going To / So, too, neither, either (10 marks)
+   - B. Past & Present Obligation & Present Perfect (10 marks)
+   - C. Would like + infinitive & Articles a/an/the (10 marks)
+   - D. Could, Should, Have to & Infinitives of Purpose (10 marks)
+3) SECTION III: READING COMPREHENSION (10 marks total - Read email/text and answer T (True), F (False), or NI (No Information))` : `OFFICIAL MIDTERM EXAM SYLLABUS SCOPE:
 - Connectivity Book 1b (Units 6-8.2: Food & Ordering, Places & Directions, Devices & Technology, Past Events & Vacations)
 - Four Corners Book 1b (Review 1.3 & 2.1: Personalities & Comparatives, Shopping Clothes & Accessories, Health & Symptoms, Outdoor Trips, Superlatives & Too/Enough)
 
-OFFICIAL MIDTERM EXAM SECTIONS & SCORING:
-1) SECTION I: LISTENING (10 items, 1 mark each = 10 marks total)
-2) SECTION II: VOCABULARY:
-   - A. Fill in the Blanks (10 items, 1 mark each = 10 marks total)
-   - B. Understanding from Context (5 items, 1 mark each = 5 marks total)
-   - C. Matching (10 items = 10 marks total)
-3) SECTION III: GRAMMAR:
+OFFICIAL MIDTERM EXAM SECTIONS & SCORING (75 Marks Total):
+1) SECTION I: VOCABULARY (25 marks total):
+   - A. Fill in the Blanks (10 items = 10 marks)
+   - B. Understanding from Context (5 items = 5 marks)
+   - C. Matching (10 items = 10 marks)
+2) SECTION II: GRAMMAR (40 marks total):
    - A. Present Continuous Tense (10 items = 10 marks)
    - B. Subject and Object Pronouns (10 items = 10 marks)
    - C. Past Simple Tense (10 items = 10 marks)
    - D. Superlatives & Too/Enough (10 items = 10 marks)
-4) SECTION IV: READING COMPREHENSION (10 items = 10 marks total)
-5) SECTION V: WRITING (1 task = 15 marks total)`}
+3) SECTION III: READING COMPREHENSION (10 marks total)`}
 
 CRITICAL SCORING RULE:
-"1 EXERCISE ITEM = 1 MARK (1 POINT)". Every individual exercise question MUST have "points": 1, except Section V Writing which is worth ${isFinal ? 10 : 15} marks.
+"1 EXERCISE ITEM = 1 MARK (1 POINT)". Every individual question MUST have "points": 1.
+DO NOT output any questions with category "listening" or "writing". Generate questions strictly for categories "vocabulary", "grammar", and "reading".
 
 Exam Specifications:
 - Exam Type: ${examType || 'Final'} Exam
 - Target Textbook Scope: ${textbook || (isFinal ? 'Connectivity 1B Units 8.3-10 & Four Corners 2B Units 10-12' : 'Connectivity 1B Units 6-8.2 & Four Corners 1B')}
-- Custom Focus Prompt: ${customFocusPrompt || 'Follow exact PUC GESL 4 official outline structure.'}
-- Total Target Marks: ${totalPoints || 100} points
+- Custom Focus Prompt: ${customFocusPrompt || 'Follow exact PUC GESL 4 official outline structure without Listening or Writing.'}
+- Total Target Marks: 75 points
 
 Output MUST be a valid JSON matching this exact structure:
 {
@@ -96,14 +95,12 @@ Output MUST be a valid JSON matching this exact structure:
     "title": "Reading Passage Title",
     "content": "A 120-160 word passage appropriate for GESL4 level."
   },
-  "listeningPassageTitle": "Listening Audio Script Title",
-  "listeningScript": "A 6-8 line dialogue between 2 speakers featuring target structures.",
   "questions": [
     {
       "id": "q1",
-      "category": "listening",
+      "category": "vocabulary",
       "type": "multiple-choice",
-      "sectionTitle": "SECTION I: LISTENING (10 marks)",
+      "sectionTitle": "SECTION I: VOCABULARY (25 marks)",
       "prompt": "1. Question prompt sentence...",
       "options": ["a. option1", "b. option2", "c. option3", "d. option4"],
       "correctAnswer": "b. option2",

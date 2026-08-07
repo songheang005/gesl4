@@ -15,168 +15,17 @@ export const FOUR_CORNERS_1B_UNITS = [
   'Unit 10: Outdoor Activities & Past Experiences'
 ];
 
-// Official PUC GESL 4 Midterm Outline Question Set
-// Each exercise item = 1 mark (1 point), following official PUC mark distribution:
-// SECTION I: LISTENING (10 marks) - 10 items
-// SECTION II: VOCABULARY - A. Fill Blanks (10 marks), B. Context (5 marks), C. Matching (10 marks)
-// SECTION III: GRAMMAR - A. Present Continuous (10 marks), B. Pronouns (10 marks), C. Past Simple (10 marks), D. Superlatives (10 marks)
-// SECTION IV: READING COMPREHENSION (10 marks) - 10 items
-// SECTION V: WRITING (15 marks) - 1 Task (15 marks)
+// Official PUC GESL 4 Midterm Question Set (75 Marks Total):
+// SECTION I: VOCABULARY - A. Fill Blanks (10 marks), B. Context (5 marks), C. Matching (10 marks)
+// SECTION II: GRAMMAR - A. Present Continuous (10 marks), B. Pronouns (10 marks), C. Past Simple (10 marks), D. Superlatives (10 marks)
+// SECTION III: READING COMPREHENSION (10 marks) - 10 items
 export const GESL4_PUC_MIDTERM_QUESTIONS: Question[] = [
-  // SECTION I: LISTENING (10 Marks - 10 Exercises x 1 Mark)
-  {
-    id: 'puc-list-1',
-    category: 'listening',
-    type: 'multiple-choice',
-    sectionTitle: 'SECTION I: LISTENING (10 marks)',
-    prompt: '1. What technology device is the woman looking to buy for her studies?',
-    audioScript: `TEACHER AUDIO SCRIPT (Unit 7 Devices & Technology):
-Agent: Good morning! How can I help you today?
-Customer: Hi, I am looking for a digital device to record my university lectures.
-Agent: We have portable wireless earbuds, a desktop computer, or a tablet.
-Customer: The tablet sounds great because I can also upload my study notes to my website.
-Agent: Excellent choice! It comes with a charger and power strip.`,
-    options: ['A) A smart TV', 'B) A tablet', 'C) A food processor', 'D) A digital camera'],
-    correctAnswer: 'B) A tablet',
-    points: 1,
-    explanation: 'The customer says: "The tablet sounds great because I can also upload my study notes..."',
-    curriculumSource: 'Connectivity 1b',
-    unitReference: 'Unit 7: Devices & Technology'
-  },
-  {
-    id: 'puc-list-2',
-    category: 'listening',
-    type: 'multiple-choice',
-    sectionTitle: 'SECTION I: LISTENING (10 marks)',
-    prompt: '2. Why does the woman prefer the tablet over other devices?',
-    options: ['A) To play video games', 'B) To upload study notes to her website', 'C) To watch movies', 'D) To print documents'],
-    correctAnswer: 'B) To upload study notes to her website',
-    points: 1,
-    explanation: 'She mentions uploading study notes to her website.',
-    curriculumSource: 'Connectivity 1b',
-    unitReference: 'Unit 7: Devices'
-  },
-  {
-    id: 'puc-list-3',
-    category: 'listening',
-    type: 'multiple-choice',
-    sectionTitle: 'SECTION I: LISTENING (10 marks)',
-    prompt: '3. What extra power accessory is included with the tablet?',
-    options: ['A) A wireless earbuds', 'B) A charger and power strip', 'C) A hairdryer', 'D) A laptop bag'],
-    correctAnswer: 'B) A charger and power strip',
-    points: 1,
-    explanation: 'Agent states: "It comes with a charger and power strip."',
-    curriculumSource: 'Connectivity 1b',
-    unitReference: 'Powering Electronics'
-  },
-  {
-    id: 'puc-list-4',
-    category: 'listening',
-    type: 'multiple-choice',
-    sectionTitle: 'SECTION I: LISTENING (10 marks)',
-    prompt: '4. Where did the man go on his vacation last month?',
-    audioScript: `Man: Last month, my family and I took a trip to Siem Reap to see Angkor Wat.
-Woman: How was the journey?
-Man: It was scenic and comfortable. We took a bus trip and stayed for three days.`,
-    options: ['A) Kampot', 'B) Siem Reap', 'C) Bangkok', 'D) Sihanoukville'],
-    correctAnswer: 'B) Siem Reap',
-    points: 1,
-    explanation: 'The man states he took a trip to Siem Reap last month.',
-    curriculumSource: 'Connectivity 1b',
-    unitReference: 'Vacations & Trips'
-  },
-  {
-    id: 'puc-list-5',
-    category: 'listening',
-    type: 'multiple-choice',
-    sectionTitle: 'SECTION I: LISTENING (10 marks)',
-    prompt: '5. How did the family travel to Siem Reap?',
-    options: ['A) By airplane', 'B) By train', 'C) By bus trip', 'D) By ship'],
-    correctAnswer: 'C) By bus trip',
-    points: 1,
-    explanation: 'He says: "We took a bus trip..."',
-    curriculumSource: 'Connectivity 1b',
-    unitReference: 'Transportation'
-  },
-  {
-    id: 'puc-list-6',
-    category: 'listening',
-    type: 'multiple-choice',
-    sectionTitle: 'SECTION I: LISTENING (10 marks)',
-    prompt: '6. How long did they stay in Siem Reap?',
-    options: ['A) One day', 'B) Three days', 'C) Two weeks', 'D) One month'],
-    correctAnswer: 'B) Three days',
-    points: 1,
-    explanation: 'He says: "...and stayed for three days."',
-    curriculumSource: 'Connectivity 1b',
-    unitReference: 'Past Time Expressions'
-  },
-  {
-    id: 'puc-list-7',
-    category: 'listening',
-    type: 'multiple-choice',
-    sectionTitle: 'SECTION I: LISTENING (10 marks)',
-    prompt: '7. What ticket type did the passenger buy at the airport counter?',
-    audioScript: `Agent: Good morning! May I see your passport?
-Passenger: Sure. I want to buy a round-trip ticket to Bangkok, please.
-Agent: Do you prefer a window seat or an aisle seat?
-Passenger: An aisle seat, please.`,
-    options: ['A) One-way ticket', 'B) Round-trip ticket', 'C) Bus ticket', 'D) Train ticket'],
-    correctAnswer: 'B) Round-trip ticket',
-    points: 1,
-    explanation: 'The passenger asks for a round-trip ticket.',
-    curriculumSource: 'Connectivity 1b',
-    unitReference: 'Tickets and Seats'
-  },
-  {
-    id: 'puc-list-8',
-    category: 'listening',
-    type: 'multiple-choice',
-    sectionTitle: 'SECTION I: LISTENING (10 marks)',
-    prompt: '8. Which seat choice did the passenger request?',
-    options: ['A) Window seat', 'B) Aisle seat', 'C) Middle seat', 'D) Front seat'],
-    correctAnswer: 'B) Aisle seat',
-    points: 1,
-    explanation: 'The passenger chooses "An aisle seat, please."',
-    curriculumSource: 'Connectivity 1b',
-    unitReference: 'Tickets and Seats'
-  },
-  {
-    id: 'puc-list-9',
-    category: 'listening',
-    type: 'multiple-choice',
-    sectionTitle: 'SECTION I: LISTENING (10 marks)',
-    prompt: '9. What clothing item is the student looking for in the department store?',
-    audioScript: `Clerk: Welcome to Fashion World! Are you looking for jeans or a jacket?
-Student: I need a warm long-sleeve sweater for my evening class.
-Clerk: We have crewneck and V-neck sweaters on sale today.`,
-    options: ['A) Bathing suit', 'B) A long-sleeve sweater', 'C) Shorts', 'D) Sandals'],
-    correctAnswer: 'B) A long-sleeve sweater',
-    points: 1,
-    explanation: 'Student says: "I need a warm long-sleeve sweater..."',
-    curriculumSource: 'Four Corners 1b',
-    unitReference: 'Clothes Shopping'
-  },
-  {
-    id: 'puc-list-10',
-    category: 'listening',
-    type: 'multiple-choice',
-    sectionTitle: 'SECTION I: LISTENING (10 marks)',
-    prompt: '10. What style of sweater is on sale at the store?',
-    options: ['A) Cardigan and hoodie', 'B) Crewneck and V-neck', 'C) Sweatpants', 'D) Tank top'],
-    correctAnswer: 'B) Crewneck and V-neck',
-    points: 1,
-    explanation: 'Clerk states crewneck and V-neck sweaters are on sale.',
-    curriculumSource: 'Four Corners 1b',
-    unitReference: 'Clothing'
-  },
-
-  // SECTION II: VOCABULARY - A. Fill in the Blanks (10 Marks - 10 Items x 1 Mark)
+  // SECTION I: VOCABULARY - A. Fill in the Blanks (10 Marks - 10 Items x 1 Mark)
   {
     id: 'puc-vocab-a1',
     category: 'vocabulary',
     type: 'fill-blank',
-    sectionTitle: 'SECTION II: VOCABULARY - A. Fill in the Blanks (10 marks)',
+    sectionTitle: 'SECTION I: VOCABULARY - A. Fill in the Blanks (10 marks)',
     prompt: '1. Choose word from box [blonde | shopping spree | device | obsolete | intonation | upload | battery | charger | scenic | passenger]:\nShe was angry because she wanted __________________ hair, but it turned green.',
     options: ['blonde', 'obsolete', 'device', 'upload'],
     correctAnswer: 'blonde',
@@ -1070,157 +919,11 @@ Martin B.: You should go to Thailand. It's the greenest country I've ever visite
     explanation: 'Martin stayed in Bangkok for a few days.',
     curriculumSource: 'Four Corners 1b',
     unitReference: 'Reading Comprehension'
-  },
-
-  // SECTION V: WRITING (15 Marks - 1 Essay Task x 15 Marks)
-  {
-    id: 'puc-write-1',
-    category: 'writing',
-    type: 'writing',
-    sectionTitle: 'SECTION V: WRITING (15 marks)',
-    prompt: 'Choose ONE of the topics below and write about it in around 50–60 words:\n\nTopic 1: Can you live without your mobile phone and the internet? Explain with your reasons and examples.\nTopic 2: Have you been to a nice place in your life? Where did you go? Tell the story in a short paragraph.\nTopic 3: Who is the person that you admire the most, or what is the best place in Cambodia to visit?',
-    correctAnswer: 'Teacher / AI Grading Criteria (15 Marks total):\n- Topic relevance & word count (~50-60 words): 4 Pts\n- Grammar & Tense accuracy (Present Continuous, Past Simple, Pronouns): 5 Pts\n- Vocabulary range (Devices, Travel, Adjectives): 4 Pts\n- Mechanics (Spelling & Punctuation): 2 Pts',
-    points: 15,
-    explanation: 'Rubric evaluating word count (~50-60 words), grammar tenses, vocabulary, and coherence.',
-    curriculumSource: 'Connectivity 1b',
-    unitReference: 'Writing Handbook'
   }
 ];
 
 export const GESL4_PUC_FINAL_QUESTIONS: Question[] = [
-  // SECTION I: LISTENING (10 Marks - 10 Items x 1 Mark)
-  {
-    id: 'puc-final-listen-1',
-    category: 'listening',
-    type: 'multiple-choice',
-    sectionTitle: 'SECTION I: LISTENING (10 marks)',
-    prompt: '1. How was the food served to person B in the conversation?',
-    options: ['a. B hated the food', 'b. B wanted more food', 'c. Not everything tasted good', 'd. B really liked the food and ate everything'],
-    correctAnswer: 'd. B really liked the food and ate everything',
-    points: 1,
-    explanation: 'B states "I ate up everything that you served me!", meaning B really liked the food.',
-    curriculumSource: 'Four Corners 2B',
-    unitReference: 'Unit 10: Food & Restaurants'
-  },
-  {
-    id: 'puc-final-listen-2',
-    category: 'listening',
-    type: 'multiple-choice',
-    sectionTitle: 'SECTION I: LISTENING (10 marks)',
-    prompt: '2. Speaker A says: "I don\'t like dramas." What is speaker B\'s appropriate response?',
-    options: ['a. Me neither.', 'b. So am I.', 'c. I do too.', 'd. But, I am.'],
-    correctAnswer: 'a. Me neither.',
-    points: 1,
-    explanation: 'To agree with a negative statement ("I don\'t like"), use "Me neither" or "Neither do I".',
-    curriculumSource: 'Four Corners 2B',
-    unitReference: 'Unit 11: Entertainment'
-  },
-  {
-    id: 'puc-final-listen-3',
-    category: 'listening',
-    type: 'multiple-choice',
-    sectionTitle: 'SECTION I: LISTENING (10 marks)',
-    prompt: '3. Speaker A says: "Vegetarian food is not popular among teens." Speaker B agrees. What does B mean?',
-    options: ['a. A lot of teenagers dislike it.', 'b. Most teenagers eat it every day.', 'c. All of my teen friends enjoy eating it.', 'd. All vegetarian restaurants sell well.'],
-    correctAnswer: 'a. A lot of teenagers dislike it.',
-    points: 1,
-    explanation: 'If vegetarian food is not popular, it means many teens dislike it.',
-    curriculumSource: 'Four Corners 2B',
-    unitReference: 'Unit 10: Opinions on Food'
-  },
-  {
-    id: 'puc-final-listen-4',
-    category: 'listening',
-    type: 'multiple-choice',
-    sectionTitle: 'SECTION I: LISTENING (10 marks)',
-    prompt: '4. Speaker A says: "My dog, Papin, knows the way home. I\'m sure _________________."',
-    options: ['a. he\'ll be home soon.', 'b. he\'ll being home soon.', 'c. he\'ll to be home soon.', 'd. he\'ll is home soon.'],
-    correctAnswer: 'a. he\'ll be home soon.',
-    points: 1,
-    explanation: 'Future prediction with will + base verb: "he\'ll be home soon".',
-    curriculumSource: 'Four Corners 2B',
-    unitReference: 'Unit 12: Future Predictions'
-  },
-  {
-    id: 'puc-final-listen-5',
-    category: 'listening',
-    type: 'multiple-choice',
-    sectionTitle: 'SECTION I: LISTENING (10 marks)',
-    prompt: '5. What type of ticket did the passenger present at the airport counter?',
-    options: ['a. A one-way ticket to Siem Reap', 'b. A round-trip ticket to Bangkok', 'c. A train ticket to Battambang', 'd. A bus pass to Kampot'],
-    correctAnswer: 'b. A round-trip ticket to Bangkok',
-    points: 1,
-    explanation: 'The passenger says "I have a round-trip ticket to Bangkok."',
-    curriculumSource: 'Connectivity 1B',
-    unitReference: 'Unit 9: Travel & Airports'
-  },
-  {
-    id: 'puc-final-listen-6',
-    category: 'listening',
-    type: 'multiple-choice',
-    sectionTitle: 'SECTION I: LISTENING (10 marks)',
-    prompt: '6. Which seat preference did the passenger request?',
-    options: ['a. A window seat', 'b. An aisle seat', 'c. A middle seat', 'd. Exit row seat'],
-    correctAnswer: 'b. An aisle seat',
-    points: 1,
-    explanation: 'Passenger explicitly requests: "An aisle seat, please."',
-    curriculumSource: 'Connectivity 1B',
-    unitReference: 'Unit 9: Travel'
-  },
-  {
-    id: 'puc-final-listen-7',
-    category: 'listening',
-    type: 'multiple-choice',
-    sectionTitle: 'SECTION I: LISTENING (10 marks)',
-    prompt: '7. Which gate is open for departure in the listening dialogue?',
-    options: ['a. Gate 2', 'b. Gate 4', 'c. Gate 8', 'd. Gate 12'],
-    correctAnswer: 'b. Gate 4',
-    points: 1,
-    explanation: 'Agent confirms: "Gate 4 is open for departure."',
-    curriculumSource: 'Connectivity 1B',
-    unitReference: 'Unit 9: Travel'
-  },
-  {
-    id: 'puc-final-listen-8',
-    category: 'listening',
-    type: 'multiple-choice',
-    sectionTitle: 'SECTION I: LISTENING (10 marks)',
-    prompt: '8. What did the passenger hand to the airline agent at check-in?',
-    options: ['a. Passport and boarding pass', 'b. Credit card and ID', 'c. Luggage tag', 'd. Custom declaration form'],
-    correctAnswer: 'a. Passport and boarding pass',
-    points: 1,
-    explanation: 'Agent asked for passport and boarding pass.',
-    curriculumSource: 'Connectivity 1B',
-    unitReference: 'Unit 9: Airport Check-in'
-  },
-  {
-    id: 'puc-final-listen-9',
-    category: 'listening',
-    type: 'multiple-choice',
-    sectionTitle: 'SECTION I: LISTENING (10 marks)',
-    prompt: '9. What reason did person B give for wanting to change her work schedule?',
-    options: ['a. She has a part-time job', 'b. She is moving to another city', 'c. She wants to take a vacation', 'd. She dislikes her boss'],
-    correctAnswer: 'a. She has a part-time job',
-    points: 1,
-    explanation: 'B states she wants to change her schedule because she has a part-time job.',
-    curriculumSource: 'Connectivity 1B',
-    unitReference: 'Unit 10: Work & Jobs'
-  },
-  {
-    id: 'puc-final-listen-10',
-    category: 'listening',
-    type: 'multiple-choice',
-    sectionTitle: 'SECTION I: LISTENING (10 marks)',
-    prompt: '10. What does the agent wish the passenger at the end of the conversation?',
-    options: ['a. Have a safe flight!', 'b. Enjoy your dinner!', 'c. Good luck on your test!', 'd. Get well soon!'],
-    correctAnswer: 'a. Have a safe flight!',
-    points: 1,
-    explanation: 'Agent concludes: "Have a safe flight!"',
-    curriculumSource: 'Connectivity 1B',
-    unitReference: 'Unit 9: Travel Expressions'
-  },
-
-  // SECTION II: VOCABULARY AND CONVERSATION (25 Marks)
+  // SECTION I: VOCABULARY AND CONVERSATION (25 Marks)
   // A. Fill in the Blanks (10 Marks - 10 Items x 1 Mark)
   {
     id: 'puc-final-vocab-a1',
@@ -2213,20 +1916,6 @@ export const GESL4_PUC_FINAL_QUESTIONS: Question[] = [
     explanation: 'No Information. The email does not mention where or when they last met.',
     curriculumSource: 'Four Corners 2B',
     unitReference: 'Unit 12: Reading'
-  },
-
-  // SECTION V: WRITING (10 Marks - 1 Task)
-  {
-    id: 'puc-final-write-1',
-    category: 'writing',
-    type: 'writing',
-    sectionTitle: 'SECTION V: WRITING (10 marks)',
-    prompt: 'Choose ONE of the three topics given below. Write a ~60-word paragraph:\n\nTopic 1: What are the advantages of emails?\nTopic 2: Think of a job that you like to have. Why do you like the job?\nTopic 3: Why do you think a lot of people like to eat junk food?',
-    correctAnswer: 'Teacher / AI Grading Criteria (10 Marks total):\n- Topic Relevance & Paragraph Structure (~60 words target): 3 Marks\n- Grammar & Tense Accuracy (Present Simple, Modals, Infinitives): 3 Marks\n- Vocabulary Range (Four Corners 2B & Connectivity 1B): 2 Marks\n- Mechanics (Spelling, Punctuation, Capitalization): 2 Marks',
-    points: 10,
-    explanation: 'Rubric evaluating word count (~60 words), grammar tenses, vocabulary, and paragraph coherence.',
-    curriculumSource: 'Four Corners 2B / Connectivity 1B',
-    unitReference: 'Writing Handbook'
   }
 ];
 
@@ -2240,10 +1929,10 @@ export const PRESET_MIDTERM_EXAM: Exam = {
     textbook: 'Both (GESL4 Combined)',
     durationMinutes: 60,
     passingScore: 60,
-    totalPoints: 100,
-    includeListening: true,
+    totalPoints: 75,
+    includeListening: false,
     includeReading: true,
-    includeWriting: true,
+    includeWriting: false,
   },
   readingPassage: {
     title: 'Travel Suggestions from Readers (Lisbon & Bangkok)',
@@ -2252,12 +1941,6 @@ export const PRESET_MIDTERM_EXAM: Exam = {
 Martin B.: You should go to Thailand. It's the greenest country I've ever visited. My wife and I stayed in the city of Bangkok for a few days, and then we left and traveled to many places by bus. We met a lot of people and made a lot of friends! The food was great. We tried many traditional dishes and loved them all! We went in January, and the weather was warm and sunny! We had a wonderful time!`,
     wordCount: 160
   },
-  listeningPassageTitle: 'Dialogue: Buying Technology Devices & Travel Plans',
-  listeningScript: `Agent: Good morning! How can I help you today?
-Customer: Hi, I am looking for a digital device to record my university lectures.
-Agent: We have portable wireless earbuds, a desktop computer, or a tablet.
-Customer: The tablet sounds great because I can also upload my study notes to my website.
-Agent: Excellent choice! It comes with a charger and power strip.`,
   questions: GESL4_PUC_MIDTERM_QUESTIONS,
   createdAt: new Date().toISOString()
 };
@@ -2272,10 +1955,10 @@ export const PRESET_FINAL_EXAM: Exam = {
     textbook: 'Both (GESL4 Combined)',
     durationMinutes: 75,
     passingScore: 60,
-    totalPoints: 100,
-    includeListening: true,
+    totalPoints: 75,
+    includeListening: false,
     includeReading: true,
-    includeWriting: true,
+    includeWriting: false,
   },
   readingPassage: {
     title: 'Email to Jimmy from Paul',
@@ -2286,13 +1969,6 @@ Cheers!
 Paul`,
     wordCount: 140
   },
-  listeningPassageTitle: 'Dialogue: Food Preferences, Travel & Job Schedules',
-  listeningScript: `A: How was the food at the restaurant?
-B: I ate up everything that you served me!
-A: Great! I don't like dramas or spicy fast food.
-B: Me neither! By the way, my dog Papin knows the way home, so he'll be home soon.
-A: Are you going to change your job schedule?
-B: Yes, I would like to change my schedule because I have a part-time job at the university.`,
   questions: GESL4_PUC_FINAL_QUESTIONS,
   createdAt: new Date().toISOString()
 };

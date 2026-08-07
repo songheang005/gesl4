@@ -23,7 +23,7 @@ export interface Question {
   correctAnswer: string | string[]; // Single string or array of acceptable answers
   points: number;
   explanation?: string;  // Answer explanation for Teacher Key
-  curriculumSource: 'Connectivity 1b' | 'Four Corners 1b' | 'GESL4 General';
+  curriculumSource: 'Connectivity 1b' | 'Connectivity 1B' | 'Four Corners 1b' | 'Four Corners 2B' | 'GESL4 General' | string;
   unitReference?: string; // E.g. "Connectivity Unit 6: Food & Dining"
 }
 

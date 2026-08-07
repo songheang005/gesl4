@@ -25,7 +25,7 @@ export const PaperExamView: React.FC<PaperExamViewProps> = ({ exam }) => {
     text += `--------------------------------------------------------------------------------\n\n`;
 
     if (exam.readingPassage) {
-      text += `SECTION C: READING COMPREHENSION\n`;
+      text += `SECTION III: READING COMPREHENSION\n`;
       text += `Passage: ${exam.readingPassage.title}\n`;
       text += `${exam.readingPassage.content}\n\n`;
     }
@@ -161,8 +161,8 @@ export const PaperExamView: React.FC<PaperExamViewProps> = ({ exam }) => {
           <p className="font-bold text-slate-900">GENERAL INSTRUCTIONS / ការណែនាំ:</p>
           <ul className="list-disc pl-5 space-y-0.5">
             <li>Time allowed: <strong>{exam.config.durationMinutes} Minutes</strong>. Answer all questions directly on this paper.</li>
-            <li>Use blue or black pen. Write clearly in capital letters for multiple choices.</li>
-            <li>Listening section will be read/played 2-3 times. Listen carefully before choosing answers.</li>
+            <li>Use blue or black pen. Write clearly for all choices and answers.</li>
+            <li>Check your answers carefully before submitting your paper.</li>
           </ul>
         </div>
 

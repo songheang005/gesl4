@@ -24,7 +24,7 @@ export const ExamGenerator: React.FC<ExamGeneratorProps> = ({
   const [aiCustomPrompt, setAiCustomPrompt] = useState('');
   const [isGeneratingAi, setIsGeneratingAi] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
-  const [activeQuestionTab, setActiveQuestionTab] = useState<'all' | 'vocabulary' | 'grammar' | 'reading' | 'listening' | 'writing'>('all');
+  const [activeQuestionTab, setActiveQuestionTab] = useState<'all' | 'vocabulary' | 'grammar' | 'reading'>('all');
 
   // Load Preset Midterm or Final
   const handleLoadPreset = (presetType: 'Midterm' | 'Final') => {
@@ -59,14 +59,14 @@ export const ExamGenerator: React.FC<ExamGeneratorProps> = ({
         examType,
         textbook,
         customFocusPrompt: aiCustomPrompt,
-        totalPoints: currentExam.config.totalPoints || 100
+        totalPoints: currentExam.config.totalPoints || 75
       });
 
       // Calculate total points
       const questionsWithPoints: Question[] = (generatedData.questions || []).map((q: any, idx: number) => ({
         ...q,
         id: `ai-q-${idx + 1}`,
-        points: q.points || (q.category === 'writing' ? 15 : 1)
+        points: q.points || 1
       }));
 
       const totalCalculatedPoints = questionsWithPoints.reduce((acc, q) => acc + (q.points || 0), 0);
@@ -82,9 +82,9 @@ export const ExamGenerator: React.FC<ExamGeneratorProps> = ({
           durationMinutes,
           passingScore: 60,
           totalPoints: totalCalculatedPoints,
-          includeListening: true,
+          includeListening: false,
           includeReading: true,
-          includeWriting: true,
+          includeWriting: false,
           useAiGenerator: true
         },
         readingPassage: generatedData.readingPassage,
@@ -405,9 +405,7 @@ export const ExamGenerator: React.FC<ExamGeneratorProps> = ({
                 { id: 'all', label: `All (${currentExam.questions.length})` },
                 { id: 'vocabulary', label: `Vocabulary` },
                 { id: 'grammar', label: `Grammar` },
-                { id: 'reading', label: `Reading` },
-                { id: 'listening', label: `Listening` },
-                { id: 'writing', label: `Writing` }
+                { id: 'reading', label: `Reading` }
               ].map((tab) => (
                 <button
                   key={tab.id}
