@@ -241,9 +241,13 @@ export const TeacherGradingPanel: React.FC<TeacherGradingPanelProps> = ({
                   </div>
 
                   <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                    <span className="text-slate-500 block text-[10px] font-bold">WRITING TASK SCORE</span>
+                    <span className="text-slate-500 block text-[10px] font-bold">
+                      {selectedSubmission.maxManualScore > 0 ? 'WRITING TASK SCORE' : 'SECTIONS I-III SCORE'}
+                    </span>
                     <span className="font-bold text-amber-700 text-sm">
-                      {selectedSubmission.manualScore} / {selectedSubmission.maxManualScore || 10} Pts
+                      {selectedSubmission.maxManualScore > 0
+                        ? `${selectedSubmission.manualScore} / ${selectedSubmission.maxManualScore} Pts`
+                        : `${selectedSubmission.autoScore} / ${selectedSubmission.maxAutoScore} Pts`}
                     </span>
                   </div>
 

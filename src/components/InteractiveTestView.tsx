@@ -291,24 +291,6 @@ export const InteractiveTestView: React.FC<InteractiveTestViewProps> = ({
             </div>
           </div>
 
-
-          {/* LISTENING AUDIO PLAYER SECTION */}
-          {exam.listeningScript && (
-            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                🎧 LISTENING SECTION
-              </h3>
-              <p className="text-xs text-slate-500">
-                Click Play below to listen to the dialogue before answering the listening questions.
-              </p>
-              <ListeningAudioPlayer
-                script={exam.listeningScript}
-                title={exam.listeningPassageTitle || 'Dialogue Track'}
-                maxPlays={3}
-              />
-            </div>
-          )}
-
           {/* READING PASSAGE SECTION */}
           {exam.readingPassage && (
             <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-3">

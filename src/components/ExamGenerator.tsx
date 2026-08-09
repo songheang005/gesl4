@@ -25,7 +25,7 @@ export const ExamGenerator: React.FC<ExamGeneratorProps> = ({
   const [aiCustomPrompt, setAiCustomPrompt] = useState('');
   const [isGeneratingAi, setIsGeneratingAi] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
-  const [activeQuestionTab, setActiveQuestionTab] = useState<'all' | 'listening' | 'vocabulary' | 'grammar' | 'reading' | 'writing'>('all');
+  const [activeQuestionTab, setActiveQuestionTab] = useState<'all' | 'vocabulary' | 'grammar' | 'reading'>('all');
   const [isTemplateModalOpen, setIsTemplateModalOpen] = useState(false);
 
 
@@ -80,8 +80,6 @@ export const ExamGenerator: React.FC<ExamGeneratorProps> = ({
           useAiGenerator: true
         },
         readingPassage: generatedData.readingPassage,
-        listeningPassageTitle: generatedData.listeningPassageTitle,
-        listeningScript: generatedData.listeningScript,
         questions: questionsWithPoints,
         createdAt: new Date().toISOString()
       };
@@ -328,53 +326,32 @@ export const ExamGenerator: React.FC<ExamGeneratorProps> = ({
               </div>
             </div>
 
-            {/* Reading Passage & Listening Script Overview */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              {currentExam.readingPassage && (
-                <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-slate-800 flex items-center gap-1.5">
-                      📖 Reading Passage
-                    </span>
-                    <span className="text-[10px] bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded font-mono">
-                      {currentExam.readingPassage.wordCount || 130} words
-                    </span>
-                  </div>
-                  <h4 className="font-semibold text-indigo-700">"{currentExam.readingPassage.title}"</h4>
-                  <p className="text-slate-600 line-clamp-3 italic">
-                    {currentExam.readingPassage.content}
-                  </p>
+            {/* Reading Passage Overview */}
+            {currentExam.readingPassage && (
+              <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2 text-xs">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-slate-800 flex items-center gap-1.5">
+                    📖 Reading Passage
+                  </span>
+                  <span className="text-[10px] bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded font-mono">
+                    {currentExam.readingPassage.wordCount || 130} words
+                  </span>
                 </div>
-              )}
-
-              {currentExam.listeningScript && (
-                <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-slate-800 flex items-center gap-1.5">
-                      🎧 Listening Script (Teacher Audio)
-                    </span>
-                    <span className="text-[10px] bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded font-mono">
-                      Audio Included
-                    </span>
-                  </div>
-                  <h4 className="font-semibold text-indigo-700">"{currentExam.listeningPassageTitle || 'Dialogue'}"</h4>
-                  <p className="text-slate-600 line-clamp-3 italic whitespace-pre-line">
-                    {currentExam.listeningScript}
-                  </p>
-                </div>
-              )}
-            </div>
+                <h4 className="font-semibold text-indigo-700">"{currentExam.readingPassage.title}"</h4>
+                <p className="text-slate-600 line-clamp-3 italic">
+                  {currentExam.readingPassage.content}
+                </p>
+              </div>
+            )}
 
             {/* Category Filter Tabs */}
             <div className="flex items-center gap-2 border-b border-slate-100 pb-2 overflow-x-auto scrollbar-none">
               <span className="text-xs font-semibold text-slate-500 mr-2 shrink-0">Filter Section:</span>
               {[
                 { id: 'all', label: `All (${currentExam.questions.length})` },
-                { id: 'listening', label: `Listening` },
                 { id: 'vocabulary', label: `Vocabulary` },
                 { id: 'grammar', label: `Grammar` },
-                { id: 'reading', label: `Reading` },
-                { id: 'writing', label: `Writing` }
+                { id: 'reading', label: `Reading` }
               ].map((tab) => (
                 <button
                   key={tab.id}

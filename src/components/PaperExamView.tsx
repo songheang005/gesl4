@@ -30,11 +30,6 @@ export const PaperExamView: React.FC<PaperExamViewProps> = ({ exam }) => {
       text += `${exam.readingPassage.content}\n\n`;
     }
 
-    if (showTeacherKey && exam.listeningScript) {
-      text += `TEACHER AUDIO SCRIPT (LISTENING):\n`;
-      text += `${exam.listeningScript}\n\n`;
-    }
-
     exam.questions.forEach((q, idx) => {
       text += `Question ${idx + 1} [${q.points} Points] (${q.category.toUpperCase()})\n`;
       text += `${q.prompt}\n`;
