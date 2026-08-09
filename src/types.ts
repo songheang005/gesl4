@@ -86,3 +86,18 @@ export interface CategoryScore {
   max: number;
   percentage: number;
 }
+
+export interface ExamTemplate {
+  id: string;
+  name: string;
+  description: string;
+  category: 'Official' | 'Midterm' | 'Final' | 'Quiz' | 'Custom';
+  config: ExamConfig;
+  readingPassage?: ReadingPassage;
+  listeningScript?: string;
+  listeningPassageTitle?: string;
+  questions: Question[];
+  isBuiltIn?: boolean;
+  createdAt: string;
+}
+

@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { Exam, ExamType, Textbook, Question } from '../types';
 import { PRESET_MIDTERM_EXAM, PRESET_FINAL_EXAM } from '../data/curriculumData';
 import { generateExamWithGemini } from '../lib/geminiHelper';
-import { Sparkles, RefreshCw, BookOpen, Clock, FileText, CheckCircle, Plus, Trash2, Edit3, AlertCircle } from 'lucide-react';
+import { TemplateLibraryModal } from './TemplateLibraryModal';
+import { Sparkles, RefreshCw, BookOpen, Clock, FileText, CheckCircle, Plus, Trash2, Edit3, AlertCircle, Bookmark, FolderPlus } from 'lucide-react';
 
 interface ExamGeneratorProps {
   currentExam: Exam;
@@ -24,29 +25,20 @@ export const ExamGenerator: React.FC<ExamGeneratorProps> = ({
   const [aiCustomPrompt, setAiCustomPrompt] = useState('');
   const [isGeneratingAi, setIsGeneratingAi] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
-  const [activeQuestionTab, setActiveQuestionTab] = useState<'all' | 'vocabulary' | 'grammar' | 'reading'>('all');
+  const [activeQuestionTab, setActiveQuestionTab] = useState<'all' | 'listening' | 'vocabulary' | 'grammar' | 'reading' | 'writing'>('all');
+  const [isTemplateModalOpen, setIsTemplateModalOpen] = useState(false);
 
-  // Load Preset Midterm or Final
-  const handleLoadPreset = (presetType: 'Midterm' | 'Final') => {
-    if (presetType === 'Midterm') {
-      setCurrentExam({
-        ...PRESET_MIDTERM_EXAM,
-        config: {
-          ...PRESET_MIDTERM_EXAM.config,
-          schoolName
-        }
-      });
-      setExamType('Midterm');
-    } else {
-      setCurrentExam({
-        ...PRESET_FINAL_EXAM,
-        config: {
-          ...PRESET_FINAL_EXAM.config,
-          schoolName
-        }
-      });
-      setExamType('Final');
-    }
+
+  // Load Preset Final
+  const handleLoadPreset = (presetType: 'Midterm' | 'Final' = 'Final') => {
+    setCurrentExam({
+      ...PRESET_FINAL_EXAM,
+      config: {
+        ...PRESET_FINAL_EXAM.config,
+        schoolName
+      }
+    });
+    setExamType('Final');
   };
 
   // Generate via Gemini AI Backend/Client Helper
@@ -56,17 +48,17 @@ export const ExamGenerator: React.FC<ExamGeneratorProps> = ({
 
     try {
       const generatedData = await generateExamWithGemini({
-        examType,
+        examType: 'Final',
         textbook,
         customFocusPrompt: aiCustomPrompt,
-        totalPoints: currentExam.config.totalPoints || 75
+        totalPoints: 100
       });
 
       // Calculate total points
       const questionsWithPoints: Question[] = (generatedData.questions || []).map((q: any, idx: number) => ({
         ...q,
         id: `ai-q-${idx + 1}`,
-        points: q.points || 1
+        points: q.points || (q.category === 'writing' ? 10 : 1)
       }));
 
       const totalCalculatedPoints = questionsWithPoints.reduce((acc, q) => acc + (q.points || 0), 0);
@@ -75,16 +67,16 @@ export const ExamGenerator: React.FC<ExamGeneratorProps> = ({
         id: `ai-exam-${Date.now()}`,
         config: {
           title: generatedData.title || `PAÑÑĀSĀSTRA UNIVERSITY OF CAMBODIA - IFL`,
-          subtitle: generatedData.subtitle || `GESL 4 ${examType.toUpperCase()} EXAMINATION`,
+          subtitle: generatedData.subtitle || `GESL 4 FINAL EXAMINATION`,
           schoolName,
-          examType,
+          examType: 'Final',
           textbook,
           durationMinutes,
           passingScore: 60,
-          totalPoints: totalCalculatedPoints,
-          includeListening: false,
+          totalPoints: totalCalculatedPoints || 100,
+          includeListening: true,
           includeReading: true,
-          includeWriting: false,
+          includeWriting: true,
           useAiGenerator: true
         },
         readingPassage: generatedData.readingPassage,
@@ -136,40 +128,35 @@ export const ExamGenerator: React.FC<ExamGeneratorProps> = ({
           </div>
 
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-            បង្កើតវិញ្ញាសារប្រឡង (Connectivity 1b & Four Corners 1b)
+            បង្កើតវិញ្ញាសារប្រឡងបញ្ចប់ឆមាស (Connectivity 1B & Four Corners 2B)
           </h2>
           <p className="text-slate-300 text-sm max-w-3xl leading-relaxed">
-            ជ្រើសរើសទម្រង់ប្រឡងប្រចាំឆមាស (Midterm/Final Exam) ប្រើប្រាស់ Preset ផ្លូវការ ឬបង្កើតសំណួរថ្មីៗជាមួយ Gemini AI។ វិញ្ញាសារត្រូវបានរៀបចំត្រឹមត្រូវតាមកម្រិតសិក្សា GESL4 ជាមួយ Answer Key និង Listening Audio Script!
+            វិញ្ញាសារប្រឡងបញ្ចប់ឆមាសផ្លូវការ (75 ពិន្ទុ) តាមទម្រង់ PUC GESL 4 Final Exam Outline (Section I Vocabulary 25m, Section II Grammar 40m, Section III Reading 10m) ជាមួយ Answer Key ពេញលេញ!
           </p>
 
-          {/* Quick Preset Buttons */}
+          {/* Quick Action Presets & Template Library */}
           <div className="pt-2 flex flex-wrap items-center gap-3">
-            <span className="text-xs font-medium text-slate-400">Quick Presets:</span>
+            <span className="text-xs font-medium text-slate-400">Template Tools:</span>
             <button
               type="button"
-              onClick={() => handleLoadPreset('Midterm')}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-sm ${
-                currentExam.config.examType === 'Midterm'
-                  ? 'bg-amber-400 text-slate-950 hover:bg-amber-300'
-                  : 'bg-white/10 hover:bg-white/20 text-white'
-              }`}
+              onClick={() => setIsTemplateModalOpen(true)}
+              className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-md bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-2 border border-indigo-400/30"
             >
-              📘 Load Standard Midterm Exam (20 Items)
+              <Bookmark className="w-4 h-4 text-indigo-200" />
+              📚 Template Library (Save / Load Structures)
             </button>
+
             <button
               type="button"
               onClick={() => handleLoadPreset('Final')}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-sm ${
-                currentExam.config.examType === 'Final'
-                  ? 'bg-amber-400 text-slate-950 hover:bg-amber-300'
-                  : 'bg-white/10 hover:bg-white/20 text-white'
-              }`}
+              className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-sm bg-amber-400 text-slate-950 hover:bg-amber-300 flex items-center gap-2"
             >
-              📙 Load Standard Final Exam (25 Items)
+              📙 Load Official PUC GESL 4 Final Exam (75 Marks)
             </button>
           </div>
         </div>
       </div>
+
 
       {/* Main Settings Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -204,31 +191,11 @@ export const ExamGenerator: React.FC<ExamGeneratorProps> = ({
             {/* Exam Type */}
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-slate-700 block">
-                Exam Type (ប្រភេទប្រឡង):
+                Exam Type Target (ប្រភេទប្រឡង):
               </label>
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => setExamType('Midterm')}
-                  className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all ${
-                    examType === 'Midterm'
-                      ? 'bg-indigo-50 border-indigo-500 text-indigo-700 shadow-xs'
-                      : 'border-slate-200 hover:bg-slate-50 text-slate-700'
-                  }`}
-                >
-                  Midterm Exam (ពាក់កណ្តាលឆមាស)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setExamType('Final')}
-                  className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all ${
-                    examType === 'Final'
-                      ? 'bg-indigo-50 border-indigo-500 text-indigo-700 shadow-xs'
-                      : 'border-slate-200 hover:bg-slate-50 text-slate-700'
-                  }`}
-                >
-                  Final Exam (បញ្ចប់ឆមាស)
-                </button>
+              <div className="w-full py-2.5 px-3 rounded-xl text-xs font-bold bg-indigo-50 border border-indigo-300 text-indigo-700 shadow-xs flex items-center justify-between">
+                <span>GESL 4 Official Final Exam (75 Marks)</span>
+                <span className="text-[10px] bg-indigo-200 text-indigo-800 px-2 py-0.5 rounded-full">PUC Standard</span>
               </div>
             </div>
 
@@ -242,9 +209,9 @@ export const ExamGenerator: React.FC<ExamGeneratorProps> = ({
                 onChange={(e) => setTextbook(e.target.value as Textbook)}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none bg-white"
               >
-                <option value="Both (GESL4 Combined)">Both (Connectivity 1b & Four Corners 1b)</option>
-                <option value="Connectivity 1b">Connectivity Book 1b Only</option>
-                <option value="Four Corners 1b">Four Corners Book 1b Only</option>
+                <option value="Both (GESL4 Combined)">Both (Connectivity 1B & Four Corners 2B)</option>
+                <option value="Connectivity 1b">Connectivity 1B (Units 8.3–10)</option>
+                <option value="Four Corners 1b">Four Corners 2B (Units 10–12)</option>
               </select>
             </div>
 
@@ -403,9 +370,11 @@ export const ExamGenerator: React.FC<ExamGeneratorProps> = ({
               <span className="text-xs font-semibold text-slate-500 mr-2 shrink-0">Filter Section:</span>
               {[
                 { id: 'all', label: `All (${currentExam.questions.length})` },
+                { id: 'listening', label: `Listening` },
                 { id: 'vocabulary', label: `Vocabulary` },
                 { id: 'grammar', label: `Grammar` },
-                { id: 'reading', label: `Reading` }
+                { id: 'reading', label: `Reading` },
+                { id: 'writing', label: `Writing` }
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -510,6 +479,23 @@ export const ExamGenerator: React.FC<ExamGeneratorProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Template Library Modal */}
+      <TemplateLibraryModal
+        isOpen={isTemplateModalOpen}
+        onClose={() => setIsTemplateModalOpen(false)}
+        currentExam={currentExam}
+        onSelectTemplate={(tplExam) => {
+          setCurrentExam(tplExam);
+          setExamType(tplExam.config.examType);
+          setTextbook(tplExam.config.textbook);
+          setDurationMinutes(tplExam.config.durationMinutes);
+          if (tplExam.config.schoolName) {
+            setSchoolName(tplExam.config.schoolName);
+          }
+        }}
+      />
     </div>
   );
 };
+

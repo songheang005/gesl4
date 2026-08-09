@@ -929,7 +929,7 @@ export const GESL4_PUC_FINAL_QUESTIONS: Question[] = [
     id: 'puc-final-vocab-a1',
     category: 'vocabulary',
     type: 'fill-blank',
-    sectionTitle: 'SECTION II: VOCABULARY - A. Fill in the Blanks (10 marks)',
+    sectionTitle: 'SECTION I: VOCABULARY - A. Fill in the Blanks (10 marks)',
     prompt: '1. Choose word from box [blonde | indoor | terrific | conservative | promotion | carry on | favorite | serve | vegetarian | possible | pass | big]:\nShe\'s so angry. She wanted __________________ hair but it looks green now.',
     options: ['blonde', 'conservative', 'indoor', 'terrific'],
     correctAnswer: 'blonde',
@@ -1908,7 +1908,7 @@ export const GESL4_PUC_FINAL_QUESTIONS: Question[] = [
     id: 'puc-final-read-10',
     category: 'reading',
     type: 'multiple-choice',
-    sectionTitle: 'SECTION IV: READING COMPREHENSION (10 marks)',
+    sectionTitle: 'SECTION III: READING COMPREHENSION (10 marks)',
     prompt: '10. Read statement and choose T (True), F (False), or NI (No Information):\nPaul and Jimmy met each other in Phnom Penh yesterday.',
     options: ['T (True)', 'F (False)', 'NI (No Information)'],
     correctAnswer: 'NI (No Information)',
@@ -1918,32 +1918,6 @@ export const GESL4_PUC_FINAL_QUESTIONS: Question[] = [
     unitReference: 'Unit 12: Reading'
   }
 ];
-
-export const PRESET_MIDTERM_EXAM: Exam = {
-  id: 'preset-gesl4-midterm',
-  config: {
-    title: 'PAÑÑĀSĀSTRA UNIVERSITY OF CAMBODIA - IFL',
-    subtitle: 'GESL 4 Mid-term Exam (Units 6–8.2 Connectivity 1B & Four Corners 1B)',
-    schoolName: 'PAÑÑĀSĀSTRA UNIVERSITY OF CAMBODIA (PUC-IFL)',
-    examType: 'Midterm',
-    textbook: 'Both (GESL4 Combined)',
-    durationMinutes: 60,
-    passingScore: 60,
-    totalPoints: 75,
-    includeListening: false,
-    includeReading: true,
-    includeWriting: false,
-  },
-  readingPassage: {
-    title: 'Travel Suggestions from Readers (Lisbon & Bangkok)',
-    content: `Lizzie M.: My husband and I went to Lisbon in Portugal two years ago, and it was one of the best vacations we've ever had. Lisbon is a very old city, and there are so many beautiful gardens, palaces, fountains, and squares. We took a bus tour of the city, and we took hundreds of pictures. We tried the seafood restaurants – they were great! We bought food and beautiful souvenirs at the open-air market, too. And the weather was fantastic!
-
-Martin B.: You should go to Thailand. It's the greenest country I've ever visited. My wife and I stayed in the city of Bangkok for a few days, and then we left and traveled to many places by bus. We met a lot of people and made a lot of friends! The food was great. We tried many traditional dishes and loved them all! We went in January, and the weather was warm and sunny! We had a wonderful time!`,
-    wordCount: 160
-  },
-  questions: GESL4_PUC_MIDTERM_QUESTIONS,
-  createdAt: new Date().toISOString()
-};
 
 export const PRESET_FINAL_EXAM: Exam = {
   id: 'preset-gesl4-final',
@@ -1972,3 +1946,5 @@ Paul`,
   questions: GESL4_PUC_FINAL_QUESTIONS,
   createdAt: new Date().toISOString()
 };
+
+export const PRESET_MIDTERM_EXAM: Exam = PRESET_FINAL_EXAM;

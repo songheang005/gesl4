@@ -30,7 +30,7 @@ export const Header: React.FC<HeaderProps> = ({
                 GESL4 Curriculum Focus
               </span>
               <span className="text-xs text-slate-500 font-medium">
-                Connectivity 1b & Four Corners 1b
+                Connectivity 1B & Four Corners 2B
               </span>
             </div>
             <h1 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-tight">

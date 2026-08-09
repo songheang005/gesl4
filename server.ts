@@ -40,13 +40,11 @@ async function startServer() {
         }
       });
 
-      const isFinal = (examType || '').toLowerCase() === 'final';
+      const prompt = `You are an expert EFL Exam Developer and Curriculum Specialist creating an official Paññāsāstra University of Cambodia (PUC-IFL) GESL 4 Final Exam.
 
-      const prompt = `You are an expert EFL Exam Developer and Curriculum Specialist creating an official Paññāsāstra University of Cambodia (PUC-IFL) GESL 4 Exam.
+EXCLUSION MANDATE: DO NOT include Listening or Writing sections. Generate ONLY Section I Vocabulary, Section II Grammar, and Section III Reading Comprehension.
 
-EXCLUSION MANDATE: DO NOT include Section I Listening or Section V Writing. Generate ONLY Section I Vocabulary, Section II Grammar, and Section III Reading Comprehension.
-
-${isFinal ? `OFFICIAL FINAL EXAM SYLLABUS SCOPE:
+OFFICIAL PUC GESL 4 FINAL EXAM SYLLABUS SCOPE:
 - Connectivity Book 1B (Units 8.3-10: Student's book, Grammar Expander, Writing Handbook, Soft Skills Booster)
 - Four Corners Book 2B (Units 10-12: Core English)
 
@@ -55,58 +53,45 @@ OFFICIAL FINAL EXAM SECTIONS & SCORING (75 Marks Total):
    - A. Fill in the Blanks / Conversation (10 marks)
    - B. Matching: Jobs & Restaurant (5 marks)
    - C. Understanding from Context (5 marks)
-   - D. "to" and "for" (5 marks)
+   - D. "to" and "for" prepositions (5 marks)
 2) SECTION II: GRAMMAR (40 marks total):
    - A. Be Going To / So, too, neither, either (10 marks)
    - B. Past & Present Obligation & Present Perfect (10 marks)
    - C. Would like + infinitive & Articles a/an/the (10 marks)
    - D. Could, Should, Have to & Infinitives of Purpose (10 marks)
-3) SECTION III: READING COMPREHENSION (10 marks total - Read email/text and answer T (True), F (False), or NI (No Information))` : `OFFICIAL MIDTERM EXAM SYLLABUS SCOPE:
-- Connectivity Book 1b (Units 6-8.2: Food & Ordering, Places & Directions, Devices & Technology, Past Events & Vacations)
-- Four Corners Book 1b (Review 1.3 & 2.1: Personalities & Comparatives, Shopping Clothes & Accessories, Health & Symptoms, Outdoor Trips, Superlatives & Too/Enough)
-
-OFFICIAL MIDTERM EXAM SECTIONS & SCORING (75 Marks Total):
-1) SECTION I: VOCABULARY (25 marks total):
-   - A. Fill in the Blanks (10 items = 10 marks)
-   - B. Understanding from Context (5 items = 5 marks)
-   - C. Matching (10 items = 10 marks)
-2) SECTION II: GRAMMAR (40 marks total):
-   - A. Present Continuous Tense (10 items = 10 marks)
-   - B. Subject and Object Pronouns (10 items = 10 marks)
-   - C. Past Simple Tense (10 items = 10 marks)
-   - D. Superlatives & Too/Enough (10 items = 10 marks)
-3) SECTION III: READING COMPREHENSION (10 marks total)`}
+3) SECTION III: READING COMPREHENSION (10 marks total):
+   - Read email/text and answer T (True), F (False), or NI (No Information)
 
 CRITICAL SCORING RULE:
-"1 EXERCISE ITEM = 1 MARK (1 POINT)". Every individual question MUST have "points": 1.
+"1 EXERCISE ITEM = 1 MARK (1 POINT)". Every individual exercise question MUST have "points": 1.
 DO NOT output any questions with category "listening" or "writing". Generate questions strictly for categories "vocabulary", "grammar", and "reading".
 
 Exam Specifications:
-- Exam Type: ${examType || 'Final'} Exam
-- Target Textbook Scope: ${textbook || (isFinal ? 'Connectivity 1B Units 8.3-10 & Four Corners 2B Units 10-12' : 'Connectivity 1B Units 6-8.2 & Four Corners 1B')}
-- Custom Focus Prompt: ${customFocusPrompt || 'Follow exact PUC GESL 4 official outline structure without Listening or Writing.'}
+- Exam Type: Final Exam
+- Target Textbook Scope: Connectivity 1B Units 8.3-10 & Four Corners 2B Units 10-12
+- Custom Focus Prompt: ${customFocusPrompt || 'Follow official PUC GESL 4 Final Exam outline structure without Listening or Writing.'}
 - Total Target Marks: 75 points
 
 Output MUST be a valid JSON matching this exact structure:
 {
   "title": "PAÑÑĀSĀSTRA UNIVERSITY OF CAMBODIA - IFL",
-  "subtitle": "GESL 4 ${examType?.toUpperCase() || 'FINAL'} EXAM (${isFinal ? 'Units 8.3–10 Connectivity 1B & Units 10–12 Four Corners 2B' : 'Units 6-8.2 Connectivity 1B & Four Corners 1B'})",
+  "subtitle": "GESL 4 FINAL EXAMINATION (Units 8.3–10 Connectivity 1B & Units 10–12 Four Corners 2B)",
   "readingPassage": {
-    "title": "Reading Passage Title",
+    "title": "Email to Jimmy from Paul",
     "content": "A 120-160 word passage appropriate for GESL4 level."
   },
   "questions": [
     {
       "id": "q1",
       "category": "vocabulary",
-      "type": "multiple-choice",
+      "type": "fill-blank",
       "sectionTitle": "SECTION I: VOCABULARY (25 marks)",
       "prompt": "1. Question prompt sentence...",
       "options": ["a. option1", "b. option2", "c. option3", "d. option4"],
       "correctAnswer": "b. option2",
       "points": 1,
       "explanation": "Clear answer explanation for teacher key.",
-      "curriculumSource": "${isFinal ? 'Four Corners 2B' : 'Connectivity 1b'}",
+      "curriculumSource": "Four Corners 2B",
       "unitReference": "Unit Reference"
     }
   ]

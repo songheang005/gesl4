@@ -140,6 +140,21 @@ export const InteractiveTestView: React.FC<InteractiveTestViewProps> = ({
     return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
   };
 
+  // Calculate Answered Questions & Visual Progress
+  const totalQuestions = exam.questions.length;
+  const answeredQuestionsCount = exam.questions.filter((q) => {
+    const studentAns = answers[q.id];
+    if (studentAns === undefined || studentAns === null) return false;
+    if (q.type === 'matching') {
+      if (typeof studentAns === 'object') {
+        return Object.keys(studentAns).length > 0;
+      }
+      return false;
+    }
+    return String(studentAns).trim().length > 0;
+  }).length;
+  const progressPercent = totalQuestions > 0 ? Math.round((answeredQuestionsCount / totalQuestions) * 100) : 0;
+
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* 1. START TEST MODAL / FORM */}
@@ -151,7 +166,7 @@ export const InteractiveTestView: React.FC<InteractiveTestViewProps> = ({
             </div>
             <h2 className="text-2xl font-bold text-slate-900">{exam.config.title}</h2>
             <p className="text-xs text-slate-500 font-medium">
-              {exam.config.subtitle} • Time Limit: {exam.config.durationMinutes} Mins
+              {exam.config.subtitle} • Time Limit: {exam.config.durationMinutes} Mins • Total Questions: {totalQuestions}
             </p>
           </div>
 
@@ -200,9 +215,9 @@ export const InteractiveTestView: React.FC<InteractiveTestViewProps> = ({
             <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs text-slate-600 space-y-1">
               <p className="font-bold text-slate-800">📌 Test Guidelines:</p>
               <ul className="list-disc pl-4 space-y-0.5">
-                <li>Make sure your device audio is turned on for the Listening section.</li>
+                <li>Make sure your device audio is turned on if listening questions are included.</li>
                 <li>Multiple choice questions are auto-graded immediately upon submission.</li>
-                <li>Writing task responses will be sent to the Teacher Grading Panel for final scoring.</li>
+                <li>Track your answered questions via the live visual progress bar at the top of the test.</li>
               </ul>
             </div>
 
@@ -220,33 +235,62 @@ export const InteractiveTestView: React.FC<InteractiveTestViewProps> = ({
       {/* 2. LIVE TEST TAKING VIEW */}
       {isTestStarted && !isSubmitted && (
         <div className="space-y-6">
-          {/* Top Sticky Header with Timer & Progress */}
-          <div className="bg-slate-900 text-white p-4 sm:p-5 rounded-2xl shadow-lg sticky top-20 z-30 flex flex-wrap items-center justify-between gap-4 border border-slate-800">
-            <div>
-              <span className="text-xs text-indigo-300 font-semibold uppercase tracking-wider block">
-                {studentName} • {className}
-              </span>
-              <h3 className="text-base font-bold text-white">{exam.config.title}</h3>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2 bg-slate-800 px-3.5 py-1.5 rounded-xl border border-slate-700">
-                <Clock className="w-4 h-4 text-amber-400 animate-spin" />
-                <span className="font-mono font-bold text-sm text-amber-300">
-                  {formatTime(secondsRemaining)}
+          {/* Top Sticky Header with Timer & Visual Progress */}
+          <div className="bg-slate-900 text-white p-4 sm:p-5 rounded-2xl shadow-xl sticky top-20 z-30 space-y-3 border border-slate-800">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span className="text-xs text-indigo-300 font-semibold uppercase tracking-wider block">
+                  {studentName} • {className}
                 </span>
+                <h3 className="text-base font-bold text-white">{exam.config.title}</h3>
               </div>
 
-              <button
-                type="button"
-                onClick={handleSubmitExam}
-                className="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs sm:text-sm shadow-md transition-all flex items-center gap-2"
-              >
-                <Send className="w-4 h-4" />
-                Submit Exam
-              </button>
+              <div className="flex flex-wrap items-center gap-3">
+                {/* Visual Progress Badge */}
+                <div className="flex items-center gap-2 bg-slate-800 px-3.5 py-1.5 rounded-xl border border-slate-700 text-xs">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  <span className="text-slate-300 font-medium">
+                    Answered: <strong className="text-white font-mono">{answeredQuestionsCount}</strong> / <span className="font-mono">{totalQuestions}</span>
+                  </span>
+                  <span className="bg-indigo-900/80 text-indigo-300 text-[11px] font-bold px-2 py-0.5 rounded-md border border-indigo-700/50">
+                    {progressPercent}%
+                  </span>
+                </div>
+
+                {/* Timer Badge */}
+                <div className="flex items-center gap-2 bg-slate-800 px-3.5 py-1.5 rounded-xl border border-slate-700">
+                  <Clock className="w-4 h-4 text-amber-400 animate-spin" />
+                  <span className="font-mono font-bold text-sm text-amber-300">
+                    {formatTime(secondsRemaining)}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleSubmitExam}
+                  className="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs sm:text-sm shadow-md transition-all flex items-center gap-2 shrink-0"
+                >
+                  <Send className="w-4 h-4" />
+                  Submit Exam
+                </button>
+              </div>
+            </div>
+
+            {/* Visual Progress Bar */}
+            <div className="space-y-1">
+              <div className="flex items-center justify-between text-[11px] text-slate-400 font-medium">
+                <span>Test Progress Indicator</span>
+                <span>{answeredQuestionsCount} of {totalQuestions} questions completed</span>
+              </div>
+              <div className="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden border border-slate-700/60 p-0.5">
+                <div
+                  className="bg-gradient-to-r from-indigo-500 via-indigo-400 to-emerald-400 h-full rounded-full transition-all duration-300 ease-out shadow-xs"
+                  style={{ width: `${progressPercent}%` }}
+                />
+              </div>
             </div>
           </div>
+
 
           {/* LISTENING AUDIO PLAYER SECTION */}
           {exam.listeningScript && (

@@ -60,54 +60,64 @@ export async function generateExamWithGemini(params: ExamGenerationParams) {
     }
   });
 
-  const { examType, textbook, customFocusPrompt, totalPoints = 100 } = params;
+  const { examType, textbook, customFocusPrompt, totalPoints = 75 } = params;
 
   const systemPrompt = `You are an expert EFL Curriculum Test Developer for Paññāsāstra University of Cambodia (PUC-IFL).
-Create a complete GESL 4 ${examType || 'Midterm'} Exam covering:
-- Connectivity Book 1b (Units 6-8.2 / Units 8.3-10)
-- Four Corners Book 1b / 2b
 
-EXCLUSION MANDATE: DO NOT include Section I Listening or Section V Writing. Generate ONLY Section I Vocabulary, Section II Grammar, and Section III Reading Comprehension.
+EXCLUSION MANDATE: DO NOT include Listening or Writing sections. Generate ONLY Section I Vocabulary, Section II Grammar, and Section III Reading Comprehension.
+
+Create a complete official GESL 4 Final Exam covering:
+- Connectivity Book 1B (Units 8.3-10: Student's book, Grammar Expander, Writing Handbook, Soft Skills Booster)
+- Four Corners Book 2B (Units 10-12: Core English)
+
+OFFICIAL FINAL EXAM SECTIONS & SCORING (75 Marks Total):
+1) SECTION I: VOCABULARY AND CONVERSATION (25 marks total):
+   - A. Fill in the Blanks / Conversation (10 marks)
+   - B. Matching: Jobs & Restaurant (5 marks)
+   - C. Understanding from Context (5 marks)
+   - D. "to" and "for" prepositions (5 marks)
+2) SECTION II: GRAMMAR (40 marks total):
+   - A. Be Going To / So, too, neither, either (10 marks)
+   - B. Past & Present Obligation & Present Perfect (10 marks)
+   - C. Would like + infinitive & Articles a/an/the (10 marks)
+   - D. Could, Should, Have to & Infinitives of Purpose (10 marks)
+3) SECTION III: READING COMPREHENSION (10 marks total):
+   - Read email/text and answer T (True), F (False), or NI (No Information)
 
 CRITICAL SCORING RULE:
-"1 EXERCISE ITEM = 1 MARK (1 POINT)". Every individual exercise question MUST have "points": 1.
+"1 EXERCISE ITEM = 1 MARK (1 POINT)". Every question MUST have "points": 1. Total = 75 marks.
 DO NOT output any questions with category "listening" or "writing". Generate questions strictly for categories "vocabulary", "grammar", and "reading".
 
 Exam Specifications:
-- Exam Type: ${examType || 'Midterm'} Exam
-- Target Textbook Scope: ${textbook || 'Both Connectivity and Four Corners'}
-- Custom Focus Prompt: ${customFocusPrompt || 'Follow exact PUC GESL 4 outline structure without Listening or Writing.'}
+- Exam Type: Final Exam
+- Target Textbook Scope: Connectivity 1B Units 8.3-10 & Four Corners 2B Units 10-12
+- Custom Focus Prompt: ${customFocusPrompt || 'Follow official PUC GESL 4 Final Exam outline structure without Listening or Writing.'}
 - Total Target Marks: 75 points
 
 Output MUST be a valid JSON matching this exact structure:
 {
   "title": "PAÑÑĀSĀSTRA UNIVERSITY OF CAMBODIA - IFL",
-  "subtitle": "GESL 4 ${examType || 'Midterm'} Examination",
+  "subtitle": "GESL 4 FINAL EXAMINATION (Units 8.3–10 Connectivity 1B & Units 10–12 Four Corners 2B)",
   "readingPassage": {
-    "title": "Passage Title",
+    "title": "Email to Jimmy from Paul",
     "content": "Reading text content..."
   },
   "questions": [
     {
       "id": "q-1",
       "category": "vocabulary",
-      "type": "multiple-choice",
+      "type": "fill-blank",
       "sectionTitle": "SECTION I: VOCABULARY (25 marks)",
       "prompt": "1. Question prompt sentence...",
       "options": ["a) option1", "b) option2", "c) option3", "d) option4"],
-      "correctAnswer": "b) option2",
+      "correctAnswer": "a) option1",
       "points": 1,
       "explanation": "Clear answer explanation for teacher key.",
-      "curriculumSource": "Connectivity 1b",
-      "unitReference": "Unit 7: Electronics"
+      "curriculumSource": "Four Corners 2B",
+      "unitReference": "Unit 10: Vocabulary"
     }
   ]
 }
-
-Ensure the generated questions strictly follow the PUC GESL 4 Outline sections where 1 exercise item = 1 mark:
-1) SECTION I: VOCABULARY (25 marks total)
-2) SECTION II: GRAMMAR (40 marks total)
-3) SECTION III: READING COMPREHENSION (10 marks total)
 
 Ensure all English sentences are grammatically pristine and clear for Cambodian EFL learners.`;
 

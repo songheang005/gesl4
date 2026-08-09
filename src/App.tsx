@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Exam, StudentSubmission } from './types';
-import { PRESET_MIDTERM_EXAM } from './data/curriculumData';
+import { PRESET_FINAL_EXAM } from './data/curriculumData';
 import { Header } from './components/Header';
 import { ExamGenerator } from './components/ExamGenerator';
 import { PaperExamView } from './components/PaperExamView';
@@ -10,46 +10,33 @@ import { TeacherGradingPanel } from './components/TeacherGradingPanel';
 // Sample pre-populated student submission for demoing Teacher Grading Panel
 const INITIAL_DEMO_SUBMISSION: StudentSubmission = {
   id: 'sub-demo-1',
-  examId: PRESET_MIDTERM_EXAM.id,
+  examId: PRESET_FINAL_EXAM.id,
   studentName: 'Keo Vathana',
   studentId: 'GESL4-019',
   className: 'GESL4 - Class B',
   submittedAt: new Date().toLocaleString(),
   answers: {
-    'vocab-conn-1': 'B) menu',
-    'vocab-conn-2': 'B) pedestrian',
-    'vocab-conn-3': 'pharmacy',
-    'vocab-fc-1': 'B) outgoing',
-    'vocab-fc-2': 'fever',
-    'gram-1': 'B) many',
-    'gram-2': 'B) any',
-    'gram-3': 'B) more peaceful',
-    'gram-4': 'went',
-    'read-tf-1': 'True',
-    'read-mc-2': 'B) To buy medicine for Dara\'s stomachache',
-    'write-task-1': 'Last weekend, I went to Kampot with my family. We ate delicious seafood and visited Bokor Mountain. I bought pepper as a souvenir. It was a wonderful trip!'
+    'puc-final-vocab-a1': 'blonde',
+    'puc-final-vocab-a2': 'indoor',
+    'puc-final-read-1': 'F (False)',
+    'puc-final-read-2': 'T (True)'
   },
-  autoScore: 22,
-  maxAutoScore: 30,
+  autoScore: 68,
+  maxAutoScore: 75,
   manualScore: 0,
-  maxManualScore: 10,
-  totalScore: 22,
-  totalMaxScore: 40,
-  percentage: 55,
-  gradeLetter: 'F',
-  teacherFeedback: {
-    writing: {
-      points: 0,
-      comment: ''
-    }
-  },
-  timeSpentSeconds: 1420,
-  isFullyGraded: false
+  maxManualScore: 0,
+  totalScore: 68,
+  totalMaxScore: 75,
+  percentage: 91,
+  gradeLetter: 'A',
+  teacherFeedback: {},
+  timeSpentSeconds: 2100,
+  isFullyGraded: true
 };
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<'generator' | 'paper' | 'interactive' | 'grading'>('generator');
-  const [currentExam, setCurrentExam] = useState<Exam>(PRESET_MIDTERM_EXAM);
+  const [currentExam, setCurrentExam] = useState<Exam>(PRESET_FINAL_EXAM);
   const [submissions, setSubmissions] = useState<StudentSubmission[]>([INITIAL_DEMO_SUBMISSION]);
 
   // Handler when a student submits an interactive test
@@ -110,7 +97,7 @@ export default function App() {
       {/* Minimal Footer */}
       <footer className="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 print:hidden">
         <p className="font-medium">
-          GESL4 EFL Exam Generator & Interactive Testing Tool • Connectivity 1b & Four Corners 1b
+          GESL4 EFL Exam Generator & Interactive Testing Tool • Connectivity 1B (Units 8.3–10) & Four Corners 2B (Units 10–12)
         </p>
       </footer>
     </div>
